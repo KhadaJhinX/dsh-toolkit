@@ -7,7 +7,7 @@
 
 ---
 
-## 六个改造（含 docs/desktop.md 的 Web 桌面暴露）
+## 五个改造
 
 | # | 改造 | 解决的问题 | 代码 |
 |---|---|---|---|
@@ -102,7 +102,6 @@ tools/dsh-session.mjs   会话管理 CLI（1371 行）
 tools/mdiff3.mjs        三向差异比对
 tools/manifest-gen.mjs  文件清单生成（含 sha256）
 tools/manifest-local.mjs 清单比对：少一个即报
-docs/desktop.md         Web 桌面暴露：TLS、basic auth、WebSocket 超时、临时链接风险
 ```
 
 ## 注意
