@@ -98,7 +98,10 @@ gate/invite.mjs         邀请制：生成 / 列表 / 吊销
 gate/mode               准入模式开关
 nginx/default.example   反代 + TLS + basic auth
 scripts/                安全重启、暂停标记清理
-tools/dsh-session.mjs   会话管理 CLI
+tools/dsh-session.mjs   会话管理 CLI（1371 行）
+tools/mdiff3.mjs        三向差异比对
+tools/manifest-gen.mjs  文件清单生成（含 sha256）
+tools/manifest-local.mjs 清单比对：少一个即报
 docs/design.md          设计取舍与边界
 ```
 
