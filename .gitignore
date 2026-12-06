@@ -1,0 +1,11 @@
+*.env
+secrets*
+login/passwd
+login/user
+gate/secret
+gate/invites.json
+*.pem
+*.key
+.htpasswd
+node_modules/
+*.log
