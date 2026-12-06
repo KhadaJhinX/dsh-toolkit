@@ -7,9 +7,9 @@ const CERT = '/opt/ops/tls/ip.crt';
 const KEY  = '/opt/ops/tls/ip.key';
 const LOG  = '/opt/dsh/dsh-web.log';
 const PASS = '/opt/dsh/login/passwd';
-const BIND = '<YOUR_SERVER_IP>';
+const BIND = process.env.BIND_IP || '0.0.0.0';
 const PORT = 8007;
-const TARGET = 'https://<YOUR_SERVER_IP>:8000';
+const TARGET = process.env.TARGET_URL || 'https://<YOUR_HOST>:8000';
 const RATE_MAX = 8;
 const RATE_WIN = 60000;
 
@@ -130,14 +130,14 @@ function page(message, isError) {
     </div>
     <div class="card">
       <h1>登录以继续</h1>
-      <p class="sub">DeepSeek Harness · <YOUR_SERVER_IP></p>
+      <p class="sub">DeepSeek Harness</p>
       <form method="post" action="/login" autocomplete="on">
         <label for="p">访问密码</label>
         <input id="p" name="p" type="password" placeholder="请输入访问密码" autocomplete="current-password" autofocus>
         <button type="submit">登 录</button>
       </form>
       ${note}
-      <p class="foot">登录状态保持 30 天，期间可直接访问 https://<YOUR_SERVER_IP>:8000/</p>
+      <p class="foot">登录状态保持 30 天，期间可直接访问 <YOUR_HOST></p>
     </div>
     <p class="copyright">© 2026 DeepSeek Harness</p>
   </div>

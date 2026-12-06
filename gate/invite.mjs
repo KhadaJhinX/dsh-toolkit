@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 
 const FILE = '/opt/dsh/gate/invites.json';
-const BASE = 'https://<YOUR_SERVER_IP>:8000';
+const BASE = process.env.INVITE_BASE || 'https://<YOUR_HOST>:8000';
 
 function load() {
   try {
