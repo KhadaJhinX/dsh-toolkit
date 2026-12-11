@@ -90,10 +90,32 @@ dsh-session migrate / backup / diff / clean
 
 ---
 
+## 6. 对外地址只认一个文件
+
+换端口、换域名、换 frp 服务商，最容易出的不是"改错"，而是"改漏"：
+容器 env、启动参数、反代 Host 头、前端拼的连接地址，任何一处留在旧值上，
+表现都是"页面能开但一直重新连接中"。
+
+所以把对外地址收敛成一个文件：
+
+```
+/opt/dsh/gate/public-host        # 内容就一行：dsh.example.com:5633
+```
+
+- `gate/server.mjs` 启动时**优先读它**，读不到才回落 `process.env.GATE_PUBLIC_HOST`；
+- `keep/dsh/supervise.sh` **每轮循环都重读**，所以改完文件 `pkill` 掉 web，下一轮就用新值拉起，**不用重建容器**；
+- 启动日志会打印实际生效值：`dsh-gate listening … (public dsh.example.com:5633)`——能一眼确认读的是文件而不是残留 env。
+
+> 为什么值得单独做一个文件：容器 env 是**创建时烧死的**，`docker restart` 不会更新它。
+> 改脚本、改 compose 都没用，只能重建容器——而重建容器会把没有挂载的目录一起丢掉（我们丢过一次 `/opt/frp2`）。
+> 一个文件 + 每轮重读，把"必须重建"降级成"pkill 一次"。
+
 ## 目录
 
 ```
 login/server.mjs        登录门（密码 → launch token）
+gate/server.mjs         单端口前门：登录页 + 反代 + token 握手（口令与 token 都不落浏览器）
+gate/public-host.example 对外地址的单一事实源（改这一个文件即可换端口/域名）
 gate/invite.mjs         邀请制：生成 / 列表 / 吊销
 gate/mode               准入模式开关
 nginx/default.example   反代 + TLS + basic auth
